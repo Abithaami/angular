@@ -1,0 +1,295 @@
+<div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-cover bg-center bg-fixed" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://img.lovepik.com/background/20211021/large/lovepik-blue-background-of-science-and-technology-image_500486349.jpg')">
+  <!-- Form Container -->
+  <div class="w-full max-w-2xl bg-sky-100 rounded-2xl shadow-2xl overflow-hidden">
+    <div class="p-8 md:p-10">
+      <div class="text-center space-y-3 mb-8">
+        <h1 class="text-3xl font-bold text-gray-800">Create Your Account</h1>
+        <p class="text-gray-600">Step {{ currentStep }} of {{ totalSteps }}</p>
+        
+        <!-- Progress Steps -->
+        <div class="flex justify-center mt-6 mb-2">
+          <div class="flex space-x-8">
+            <div class="flex flex-col items-center" *ngFor="let step of [1, 2, 3]">
+              <div 
+                [class.bg-blue-600]="currentStep >= step" 
+                [class.bg-gray-300]="currentStep < step"
+                class="w-10 h-10 rounded-full flex items-center justify-center text-white font-medium text-sm">
+                {{ step }}
+              </div>
+              <span class="text-sm font-medium mt-2 text-gray-700">
+                {{ step === 1 ? 'Personal' : step === 2 ? 'Business' : 'Account' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="currentStep === totalSteps ? onSubmit() : nextStep()" class="space-y-6">
+        <!-- Personal Details -->
+        <div *ngIf="currentStep === 1" class="space-y-6">
+          <h2 class="text-xl font-semibold text-gray-800 border-b pb-2">Personal Information</h2>
+          
+          <!-- Full Name -->
+          <div>
+            <label for="fullName" class="block text-sm font-medium text-gray-700">Full Name</label>
+            <div class="mt-1">
+              <input 
+                id="fullName" 
+                type="text" 
+                formControlName="fullName"
+                class="block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                [ngClass]="{'border-red-500': personalDetails.get('fullName')?.invalid && personalDetails.get('fullName')?.touched}">
+              <p *ngIf="personalDetails.get('fullName')?.invalid && personalDetails.get('fullName')?.touched" 
+                 class="mt-1 text-sm text-red-600">
+                Full name is required
+              </p>
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div>
+            <label for="address" class="block text-sm font-medium text-gray-700">Address</label>
+            <div class="mt-1">
+              <textarea 
+                id="address" 
+                formControlName="address"
+                rows="3"
+                class="block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                [ngClass]="{'border-red-500': personalDetails.get('address')?.invalid && personalDetails.get('address')?.touched}">
+              </textarea>
+              <p *ngIf="personalDetails.get('address')?.invalid && personalDetails.get('address')?.touched" 
+                 class="mt-1 text-sm text-red-600">
+                Address is required
+              </p>
+            </div>
+          </div>
+
+          <!-- NIC/Passport -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="nicOrPassport" class="block text-sm font-medium text-gray-700">NIC/Passport Number</label>
+              <div class="mt-1">
+                <input 
+                  id="nicOrPassport" 
+                  type="text" 
+                  formControlName="nicOrPassport"
+                  class="block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                  [ngClass]="{'border-red-500': personalDetails.get('nicOrPassport')?.invalid && personalDetails.get('nicOrPassport')?.touched}">
+                <p *ngIf="personalDetails.get('nicOrPassport')?.invalid && personalDetails.get('nicOrPassport')?.touched" 
+                   class="mt-1 text-sm text-red-600">
+                  NIC/Passport is required
+                </p>
+              </div>
+            </div>
+
+            <!-- Phone Number -->
+            <div>
+              <label for="phoneNumber" class="block text-sm font-medium text-gray-700">Phone Number</label>
+              <div class="mt-1">
+                <input 
+                  id="phoneNumber" 
+                  type="tel" 
+                  formControlName="phoneNumber"
+                  placeholder="07XXXXXXXX"
+                  class="block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                  [ngClass]="{'border-red-500': personalDetails.get('phoneNumber')?.invalid && personalDetails.get('phoneNumber')?.touched}">
+                <p *ngIf="personalDetails.get('phoneNumber')?.hasError('required') && personalDetails.get('phoneNumber')?.touched" 
+                   class="mt-1 text-sm text-red-600">
+                  Phone number is required
+                </p>
+                <p *ngIf="personalDetails.get('phoneNumber')?.hasError('pattern') && personalDetails.get('phoneNumber')?.touched" 
+                   class="mt-1 text-sm text-red-600">
+                  Please enter a valid 10-digit phone number
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Business Details -->
+        <div *ngIf="currentStep === 2" class="space-y-6">
+          <h2 class="text-xl font-semibold text-gray-800 border-b pb-2">Business Information</h2>
+          
+          <!-- Business Name -->
+          <div>
+            <label for="businessName" class="block text-sm font-medium text-gray-700">Business Name</label>
+            <div class="mt-1">
+              <input 
+                id="businessName" 
+                type="text" 
+                formControlName="businessName"
+                class="block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                [ngClass]="{'border-red-500': businessDetails.get('businessName')?.invalid && businessDetails.get('businessName')?.touched}">
+              <p *ngIf="businessDetails.get('businessName')?.invalid && businessDetails.get('businessName')?.touched" 
+                 class="mt-1 text-sm text-red-600">
+                Business name is required
+              </p>
+            </div>
+          </div>
+
+          <!-- Category -->
+          <div>
+            <label for="category" class="block text-sm font-medium text-gray-700">Business Category</label>
+            <div class="mt-1">
+              <select 
+                id="category" 
+                formControlName="category"
+                class="block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                [ngClass]="{'border-red-500': businessDetails.get('category')?.invalid && businessDetails.get('category')?.touched}">
+                <option value="" disabled selected>Select a category</option>
+                <option *ngFor="let category of businessCategories" [value]="category">
+                  {{ category | titlecase }}
+                </option>
+              </select>
+              <p *ngIf="businessDetails.get('category')?.invalid && businessDetails.get('category')?.touched" 
+                 class="mt-1 text-sm text-red-600">
+                Please select a business category
+              </p>
+            </div>
+          </div>
+
+          <!-- Business Email -->
+          <div>
+            <label for="businessEmail" class="block text-sm font-medium text-gray-700">Business Email</label>
+            <div class="mt-1">
+              <input 
+                id="businessEmail" 
+                type="email" 
+                formControlName="businessEmail"
+                class="block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                [ngClass]="{'border-red-500': businessDetails.get('businessEmail')?.invalid && businessDetails.get('businessEmail')?.touched}">
+              <p *ngIf="businessDetails.get('businessEmail')?.hasError('required') && businessDetails.get('businessEmail')?.touched" 
+                 class="mt-1 text-sm text-red-600">
+                Business email is required
+              </p>
+              <p *ngIf="businessDetails.get('businessEmail')?.hasError('email') && businessDetails.get('businessEmail')?.touched" 
+                 class="mt-1 text-sm text-red-600">
+                Please enter a valid email address
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account Details -->
+        <div *ngIf="currentStep === 3" class="space-y-6">
+          <h2 class="text-xl font-semibold text-gray-800 border-b pb-2">Account Details</h2>
+          
+          <!-- Username -->
+          <div>
+            <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+            <div class="mt-1">
+              <input 
+                id="username" 
+                type="text" 
+                formControlName="username"
+                class="block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                [ngClass]="{'border-red-500': accountDetails.get('username')?.invalid && accountDetails.get('username')?.touched}">
+              <p *ngIf="accountDetails.get('username')?.invalid && accountDetails.get('username')?.touched" 
+                 class="mt-1 text-sm text-red-600">
+                Username is required
+              </p>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div>
+            <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+            <div class="mt-1 relative">
+              <input 
+                [type]="showPassword ? 'text' : 'password'"
+                id="password" 
+                formControlName="password"
+                class="block w-full px-4 py-2 pr-10 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                [ngClass]="{'border-red-500': accountDetails.get('password')?.invalid && accountDetails.get('password')?.touched}">
+              <button 
+                type="button" 
+                (click)="togglePasswordVisibility()"
+                class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600"
+                [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+                <svg *ngIf="!showPassword" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <svg *ngIf="showPassword" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.88 9.88l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                </svg>
+              </button>
+            </div>
+            <p *ngIf="accountDetails.get('password')?.hasError('minlength') && accountDetails.get('password')?.touched" 
+               class="mt-1 text-sm text-red-600">
+              Password must be at least 6 characters
+            </p>
+          </div>
+
+          <!-- Confirm Password -->
+          <div>
+            <label for="confirmPassword" class="block text-sm font-medium text-gray-700">Confirm Password</label>
+            <div class="mt-1 relative">
+              <input 
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                id="confirmPassword" 
+                formControlName="confirmPassword"
+                class="block w-full px-4 py-2 pr-10 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                [ngClass]="{'border-red-500': (accountDetails.hasError('mismatch') || accountDetails.get('confirmPassword')?.invalid) && accountDetails.get('confirmPassword')?.touched}">
+              <button 
+                type="button" 
+                (click)="toggleConfirmPasswordVisibility()"
+                class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600"
+                [attr.aria-label]="showConfirmPassword ? 'Hide password' : 'Show password'">
+                <svg *ngIf="!showConfirmPassword" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <svg *ngIf="showConfirmPassword" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.88 9.88l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                </svg>
+              </button>
+            </div>
+            <p *ngIf="accountDetails.hasError('mismatch') && accountDetails.get('confirmPassword')?.touched" 
+               class="mt-1 text-sm text-red-600">
+              Passwords do not match
+            </p>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex justify-between pt-4">
+          <button 
+            *ngIf="currentStep > 1"
+            type="button"
+            (click)="prevStep()"
+            class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            Previous
+          </button>
+          <div *ngIf="currentStep < totalSteps" class="ml-auto">
+            <button 
+              type="button"
+              (click)="nextStep()"
+              [disabled]="(currentStep === 1 && personalDetails.invalid) || (currentStep === 2 && businessDetails.invalid)"
+              class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed">
+              Next
+            </button>
+          </div>
+          <div *ngIf="currentStep === totalSteps" class="ml-auto">
+            <button 
+              type="submit"
+              [disabled]="accountDetails.invalid || accountDetails.hasError('mismatch')"
+              class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed">
+              Create Account
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Sign In Link -->
+      <div class="mt-6 text-center">
+        <p class="text-sm text-gray-600">
+          Already have an account?
+          <a routerLink="/login" class="font-medium text-blue-600 hover:text-blue-500">
+            Sign in
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
